@@ -5,6 +5,7 @@ import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
 import { registerHostCasaAuthRoutes } from "../hostCasaAuth";
+import { registerSelfHostAuthRoutes } from "../selfHostAuth";
 import { registerStorageProxy } from "./storageProxy";
 import { registerWalletRoutes } from "../walletRoutes";
 import { appRouter } from "../routers";
@@ -65,6 +66,7 @@ async function startServer() {
   registerStorageProxy(app);
   registerOAuthRoutes(app);
   registerHostCasaAuthRoutes(app);
+  registerSelfHostAuthRoutes(app);
   registerWalletRoutes(app);
   // tRPC API
   app.use(
