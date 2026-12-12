@@ -14,6 +14,13 @@
 
 Open Stay Pass turns one signed, revocable URL into a useful guest arrival guide, Folios evidence handoff, QR code, NDEF NFC tag, and—when officially configured—Apple Wallet or Google Wallet pass. HostCasa owns guest continuity. Folios owns proof and fiscal handoff. The credential core stays portable.
 
+## Self-host in one click
+
+[![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/FriskyDevelopments/open-stay-pass/refs/heads/main/deploy/hostinger/docker-compose.yml)
+
+Runs the server, its database and HTTPS on a Hostinger Docker VPS. You create the
+owner account on first start. See [docs/hostinger.md](docs/hostinger.md).
+
 ## Why this exists
 
 Small operators should not need a PMS migration, lock-provider contract, native app, or enterprise rollout to give a guest a reliable arrival experience. The default rail is a mobile-safe signed link. Integrations are progressive upgrades, never first-run requirements.
