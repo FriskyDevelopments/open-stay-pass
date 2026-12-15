@@ -1,0 +1,48 @@
+# Open Stay Pass, self-hosted. Used by the "Deploy on Hostinger" button and
+# works on any Docker host. Set DOMAIN to a domain or the server hostname that
+# points at this machine; Caddy gets the HTTPS certificate on its own.
+services:
+  app:
+    image: ghcr.io/friskydevelopments/open-stay-pass:latest
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN to your domain or server hostname}
+      DATABASE_URL: mysql://staypass:${MYSQL_PASSWORD:-change-me-staypass}@db:3306/open_stay_pass
+    volumes:
+      - app-data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: open_stay_pass
+      MYSQL_USER: staypass
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me-staypass}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    command: caddy reverse-proxy --from ${DOMAIN} --to app:3000
+    volumes:
+      - caddy-data:/data
+    depends_on:
+      - app
+
+volumes:
+  app-data:
+  db-data:
+  caddy-data:

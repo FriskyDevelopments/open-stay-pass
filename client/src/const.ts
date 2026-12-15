@@ -16,6 +16,11 @@ import { OPEN_STAY_API_ORIGIN } from "./lib/apiOrigin";
 export const startLogin = () => {
   const oauthPortalUrl = import.meta.env.VITE_OAUTH_PORTAL_URL;
   const appId = import.meta.env.VITE_APP_ID;
+  // Self-hosted builds have no hosted login portal: use the owner sign-in.
+  if (!oauthPortalUrl) {
+    window.location.href = "/login";
+    return;
+  }
   const redirectUri = `${OPEN_STAY_API_ORIGIN || window.location.origin}/api/oauth/callback`;
 
   const nonce = crypto.randomUUID();
